@@ -63,6 +63,7 @@ now=json.load(open(H/'out/now.json'))['rows'][0]; tests=json.load(open(H/'out/te
 gas=dict(us=r(us.iloc[-1],2),mw=r(mw.iloc[-1],2),ch=r(ch.iloc[-1],2),date=str(us.index[-1].date()))
 RD=pd.read_csv(D/'cushing_radar_band.csv',index_col=0,parse_dates=True).dropna(subset=['est']); RR=json.load(open(D/'radar_results.json')); GR=json.load(open(D/'gulf_radar.json'))
 extra=dict(radar=[[str(a.date()),r(x.est,1),r(x.half,1)] for a,x in RD.iterrows()],method=RR['method'],score={**{k_:{q:r(v,2) for q,v in RR[k_].items()} for k_ in ('optical','radar','combined')},'last_official':r(RR['last_official'],2),'range_held':r(100*RR['radar_range_held'],0)},week={k_[3:]:r(RR[k_]['imp'],1) for k_ in RR if k_.startswith('wk_')},price_radar=r(RR['price_radar']['imp'],1),gulf=GR,echo=json.load(open(D/'echo_profile.json')))
+import percent_fix; sites=percent_fix.fix(sites)   # readings ran too high before December 31, 2026
 json.dump(sites,open(A/'sites.json','w'),separators=(',',':'),allow_nan=False)
 json.dump(dict(now=now,tests=[{a:t[a] for a in ('target','model','improvement_pct','weeks')} for t in tests],official=[[str(a.date()),r(v,2)] for a,v in C.items()],sat=[[str(a.date()),r(x.est,1),int(x.sunel<45)] for a,x in S.iterrows()],events=ev,heat=[[a,int(v)] for a,v in h.items()],gas=gas,**extra),open(A/'data.json','w'),separators=(',',':'),allow_nan=False)
 print(gas,sum(s_['echo'] for s_ in sites),sum(s_['read'] for s_ in sites),sum(s_['big'] for s_ in sites),[(p.name,p.stat().st_size//1024) for p in A.glob('*.json')])

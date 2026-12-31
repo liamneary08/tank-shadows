@@ -1,7 +1,8 @@
 name: Refresh and publish
 on:
   schedule:
-    - cron: '12 13 * * 4'      # Thursdays 13:12 UTC, the day after the usual EIA report
+    - cron: '12 13 * * 4'      # Thursdays 13:12 UTC: everything, then the weekly email
+    - cron: '42 22 * * 3'      # Wednesdays 22:42 UTC: gas prices only, once EIA has posted wholesale prices
   workflow_dispatch:           # adds a "Run workflow" button
   push:
     branches: [main]
@@ -31,7 +32,7 @@ jobs:
         if: github.event_name != 'push'
         run: |
           pip install -q -r requirements.txt
-          bash refresh.sh
+          if [ "${{ github.event.schedule }}" = "42 22 * * 3" ]; then python3 23_gas.py && python3 24_weekly.py; else bash refresh.sh; fi
       - name: Post an alert if something looks unusual
         if: github.event_name != 'push'
         continue-on-error: true    # a failed alert must not block the refresh
@@ -39,6 +40,15 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
         run: python3 alerts.py
+      - name: Send the weekly email (a release, which GitHub mails to people watching releases)
+        if: github.event.schedule == '12 13 * * 4'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          TAG="week-$(python3 -c "import json;print(json.load(open('app/gas.json'))['week'])")"
+          gh release view "$TAG" >/dev/null 2>&1 || gh release create "$TAG" --title "$(cat weekly_title.txt)" --notes-file weekly.md
       - name: Save the new data
         if: github.event_name != 'push'
         run: |

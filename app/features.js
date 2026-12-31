@@ -1,21 +1,21 @@
 // Pages and interactive tools. Shared helpers and data come from index.html through window.TS.
 {
-const TS=window.TS,{$,el,T,day,sg,ramp,qlab,G,note}=TS,SITE='https://liamneary08.github.io/tank-shadows/',DAY=864e5;
+const TS=window.TS,{$,el,T,day,sg,ramp,qlab,G,note}=TS,SITE=TS.local||/^(localhost|127\.)/.test(location.hostname)?'https://liamneary08.github.io/tank-shadows/':location.origin+location.pathname,DAY=864e5;
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 const copy=(t,m,ok)=>navigator.clipboard.writeText(t).then(()=>{$(m).textContent=ok}).catch(()=>{$(m).textContent='Your browser blocked copying.'});
 const iso=t=>new Date(t).toISOString().slice(0,10),f1=v=>v.toFixed(1),make=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e};
 const closest=(A,t)=>A.reduce((a,b)=>Math.abs(T(b[0])-t)<Math.abs(T(a[0])-t)?b:a);
 
 // ---- pages: each tab is its own page with its own address
-const ALIAS={tools:'claims',accuracy:'record',shadow:'how',radar:'how',limits:'how',near:'gas',list:'claims'};let page='explore',seen='';
-const parse=()=>{const[a,b]=location.hash.slice(1).split('?'),k=ALIAS[a]||a;return[$('pg-'+k)?k:'explore',new URLSearchParams(b||'')]};
+const ALIAS={tools:'claims',accuracy:'record',shadow:'how',radar:'how',limits:'how',near:'gas',list:'claims'};let page='home',seen='';
+const parse=()=>{const[a,b]=location.hash.slice(1).split('?'),k=ALIAS[a]||a;return[$('pg-'+k)?k:'home',new URLSearchParams(b||'')]};
 function route(first){const[k,args]=parse();page=k;document.querySelectorAll('.pg').forEach(p=>p.classList.toggle('on',p.id==='pg-'+k));
  document.querySelectorAll('nav a[data-p]').forEach(a=>{const on=a.dataset.p===k;if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
- document.title=k==='explore'?'Tank Shadows':`${$('pg-'+k).dataset.t}, Tank Shadows`;menu(false);scrollTo(0,0);if(TS.D)open_(args)}
+ document.title=k==='home'?'Tank Shadows':`${$('pg-'+k).dataset.t}, Tank Shadows`;menu(false);scrollTo(0,0);TS.onroute?.(k);if(TS.D)open_(args)}
 function open_(args){TS.redraw?.();extra();const key=location.hash;if(key===seen)return;
  if(page==='claims'&&args.get('date')&&TS.CR){seen=key;if(/^\d{4}-\d\d-\d\d$/.test(args.get('date'))&&Number.isFinite(+args.get('stocks')))TS.setClaim(args.get('date'),+args.get('stocks'))}
  if(page==='fraud'&&/^\d{1,9}$/.test(args.get('round')||'')&&TS.CR){seen=key;round(+args.get('round'))}}
-const extra=TS.extra=()=>{if(!TS.D)return;if(page==='fraud')fdraw();if(page==='beat')pdraw()};
+const extra=TS.extra=()=>{if(!TS.D)return;if(page==='fraud')fdraw();if(page==='beat')pdraw()};TS.page=()=>page;
 const menu=o=>{$('nav').classList.toggle('open',o);$('menu').setAttribute('aria-expanded',o);$('menu').textContent=o?'Close':'Menu'};
 $('menu').addEventListener('click',()=>menu(!$('nav').classList.contains('open')));addEventListener('keydown',e=>{if(e.key==='Escape'&&$('nav').classList.contains('open')){menu(false);$('menu').focus()}});
 $('nav').addEventListener('click',e=>{if(e.target.closest('a'))menu(false)});addEventListener('hashchange',()=>route());
@@ -71,9 +71,10 @@ $('csite').addEventListener('change',csel);['cfrom','cto'].forEach(i=>$(i).addEv
 
 // ---- find the fraud
 let FR=null;const rng=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
-function round(seed){const r=rng(seed),O=TS.D.official.filter(o=>o[0]>='2023'&&o[0]<'2027'),i0=Math.floor(r()*(O.length-46)),n=3+Math.floor(r()*4),bad=new Map();
+function deal(seed){const r=rng(seed),O=TS.D.official.filter(o=>o[0]>='2023'&&o[0]<'2027'),i0=Math.floor(r()*(O.length-46)),n=3+Math.floor(r()*4),bad=new Map();
  if(r()<.5){const s=2+Math.floor(r()*(15-n));for(let i=0;i<n;i++)bad.set(s+i,.1+.27*(i+1)/n)}else while(bad.size<n)bad.set(Math.floor(r()*16),.13+r()*.24);
- FR={seed,n,left:6,done:false,rep:[...Array(16)].map((_,i)=>{const o=O[i0+3*i],x=bad.get(i)||0;return{d:o[0],true:o[1],v:+(o[1]*(1+x)).toFixed(1),x,j:null,on:false}})};$('fres').hidden=true;$('fmsg').textContent='';fpaint()}
+ return{n,rep:[...Array(16)].map((_,i)=>{const o=O[i0+3*i],x=bad.get(i)||0;return{d:o[0],true:o[1],v:+(o[1]*(1+x)).toFixed(1),x,j:null,on:false}})}}
+function round(seed){FR={seed,left:6,done:false,...deal(seed)};$('fres').hidden=true;$('fmsg').textContent='';fpaint()}
 function fpaint(){$('fleft').textContent=`${FR.left} radar check${FR.left===1?'':'s'} left`;const c=FR.rep.filter(x=>x.on).length;$('fch').textContent=`${c} challenged`;$('fsub').disabled=FR.done;
  $('freps').replaceChildren(...FR.rep.map((x,i)=>{const li=make('li','rep'+(x.on?' on':'')),b=make('div','btns');li.append(make('span','small',day(x.d)),make('b','',`${f1(x.v)}M barrels`));
   li.append(make('p','',FR.done?(x.x?`Inflated by ${Math.round(100*x.x)}%. True figure ${f1(x.true)}M`:'Honest'):x.j?(x.j.k==='none'?'No radar pass close enough':`Radar says ${f1(x.j.lo)} to ${f1(x.j.hi)}M`):' '));
@@ -112,6 +113,7 @@ function card(txt){const O=TS.D.official,done=new Set(),R=[];TS.csv(txt).slice(1
  const m=av(x=>Math.abs(x.v-x.o)),i=100*av(x=>+(x.o>=x.lo&&x.o<=x.hi));$('s2').textContent=f1(m);$('s3').textContent=Math.round(i)+'%';$('s4').textContent=f1(av(x=>Math.abs(x.l-x.o)));const F=R.slice(0,20),good=F.reduce((a,x)=>a+Math.abs(x.v-x.o),0)/F.length<2&&F.filter(x=>x.o>=x.lo&&x.o<=x.hi).length/F.length>=.8;
  $('sv').textContent=n<20?(good?'On track so far':'Behind so far'):good?'The method passed':'The method failed';$('sw').textContent=n<20?`Too early to call. It takes 20 passes, and ${20-n} more are needed.`:'Judged on the first 20 passes. Later passes keep adding to the averages above.';$('stb').hidden=false;[...R].reverse().forEach(x=>{const tr=make('tr');[day(x.d),f1(x.v),`${f1(x.lo)} to ${f1(x.hi)}`,f1(x.o),f1(Math.abs(x.v-x.o)),x.o>=x.lo&&x.o<=x.hi?'Yes':'No'].forEach((v,k)=>tr.append(make('td',k===5&&v==='No'?'flag':'',v)));$('srows').append(tr)})}
 
-let up=false;TS.go=()=>{if(up)return;up=true;csetup();example();round(1+Math.floor(Math.random()*999999));bset();pnew();fetch('archive.csv').then(r=>r.text()).then(card).catch(()=>{$('sv').textContent='The record didn’t load'});route()};
+Object.assign(TS,{util:{store,copy,make,iso,f1,SITE,judge,deal,DAY}});
+let up=false;TS.go=()=>{if(up)return;up=true;csetup();example();round(1+Math.floor(Math.random()*999999));bset();pnew();TS.ready?.();fetch('archive.csv').then(r=>r.text()).then(card).catch(()=>{$('sv').textContent='The record didn’t load'});route()};
 route();if(TS.D&&TS.CR)TS.go();
 }

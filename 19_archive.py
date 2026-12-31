@@ -7,7 +7,7 @@ def rows(app,method):
     out=[['cushing','stocks, million barrels',x[0],x[1],'' if h is None else round(x[1]-h,1),'' if h is None else round(x[1]+h,1),round(o[0],2),o[1]]]
     for s in S:
         y,m=int(s['q0'][:4]),3*(s['nq']-1); out.append([s['id'],f"percent full, Q{(m//3)%4+1} {y+m//12}",max(s['series'][-1][0],s['radar'][-1][0]),s['qf'][-1],'','','',''])
-    return [[method,*r] for r in out]
+    return [[method if 'stocks' in r[1] else f'{method}, corrected percent',*r] for r in out]
 def add(new,when=None):
     old=list(csv.reader(open(F)))[1:] if F.exists() else []; prev=old[-1][-1] if old else 'start'; last={(r[2],r[3]):r[1:-1] for r in old}; when=when or datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M'); n=0
     with open(F,'a',newline='') as f:
