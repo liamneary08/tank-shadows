@@ -18,6 +18,12 @@ The site appears at `https://YOUR-NAME.github.io/tank-shadows/`. It then refresh
 
 Keep `data/radar_model_cushing_34.json` as it is. The Cushing radar model was locked on December 31, 2026, so 2027 is its first fair test. Never edit `app/archive.csv`, which records every number as first published.
 
+`app/index.html` holds the pages, `app/style.css` the design, and `app/features.js` the page switching, list tester, games, comparison and 2027 scorecard.
+
+## Email alerts
+
+When a check on the watch list turns unusual, `alerts.py` opens an issue here, once per reading. To get those by email, choose **Watch > Custom > Issues** at the top of this repository. `python alerts.py --dry-run` prints what it would post.
+
 ## Limits
 
 - Every tank is assumed to be 14.6 m tall.

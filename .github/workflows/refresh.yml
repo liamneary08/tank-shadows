@@ -9,6 +9,7 @@ permissions:
   contents: write
   pages: write
   id-token: write
+  issues: write
 concurrency:
   group: site
   cancel-in-progress: false
@@ -31,6 +32,13 @@ jobs:
         run: |
           pip install -q -r requirements.txt
           bash refresh.sh
+      - name: Post an alert if something looks unusual
+        if: github.event_name != 'push'
+        continue-on-error: true    # a failed alert must not block the refresh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: python3 alerts.py
       - name: Save the new data
         if: github.event_name != 'push'
         run: |
