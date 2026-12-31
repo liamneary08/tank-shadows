@@ -18,4 +18,4 @@ def get(i):
         return dict(date=p['datetime'][:10],cloud=np.isin(A['scl'],[3,8,9,10]).mean(),hot=int(hot.sum()),glow=float(np.clip(a-b,0,None)[hot].sum()),max22=float(a.max()),p999=float(np.quantile(a,.999)),zero=float((A['swir22']==0).mean()))
     except Exception as e: return None
 with ThreadPoolExecutor(8) as ex: r=[x for x in ex.map(get,its) if x]
-old=pd.read_csv(D/'heat_whiting.csv'); d=pd.DataFrame(r); d=pd.concat([old,d[~d.date.isin(set(old.date))]] if len(d) else [old]).sort_values('date'); d.to_csv(D/'heat_whiting.csv',index=False); print(len(its),len(d)); print(d.describe().round(2).to_string())
+old=pd.read_csv(D/'heat_whiting.csv',float_precision='round_trip'); d=pd.DataFrame(r); d=pd.concat([old,d[~d.date.isin(set(old.date))]] if len(d) else [old]).sort_values('date'); d.to_csv(D/'heat_whiting.csv',index=False); print(len(its),len(d)); print(d.describe().round(2).to_string())

@@ -25,6 +25,6 @@ def measure(key):
                 P=map_coordinates(A[k],g[:2],order=1).mean(1); m=map_coordinates(A[k],g[2:],order=1).mean(); w=np.clip(P-m,0,None)
                 r+=[P.max(),m,(w*np.arange(-25,21,5)).sum()/max(w.sum(),1e-6)]
             out.append(r)
-    new=pd.DataFrame(out,columns=['id','t','vv','vv0','vvx','vh','vh0','vhx']); old=pd.read_csv(D/f'sar_{key}.csv'); new=new[~new.t.isin(set(old.t))]; pd.concat([old,new] if len(new) else [old],ignore_index=True).to_csv(D/f'sar_{key}.csv',index=False); print(key,len(T),len(out),'azimuth',round(np.degrees(az)))
+    new=pd.DataFrame(out,columns=['id','t','vv','vv0','vvx','vh','vh0','vhx']); old=pd.read_csv(D/f'sar_{key}.csv',float_precision='round_trip'); new=new[~new.t.isin(set(old.t))]; pd.concat([old,new] if len(new) else [old],ignore_index=True).to_csv(D/f'sar_{key}.csv',index=False); print(key,len(T),len(out),'azimuth',round(np.degrees(az)))
 if __name__=='__main__':
     for k in sys.argv[1:] or [p.name for p in (D/'sar').iterdir()]: measure(k)

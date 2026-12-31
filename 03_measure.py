@@ -56,7 +56,7 @@ if __name__=='__main__':
         T=setup(s); fs=sorted(glob.glob(str(D/f'img/{s}/*.npz')),key=lambda f:f.split('_')[-4])
         M=[json.loads(str(np.load(f)['meta'])) for f in fs]
         ref=np.load(D/f'ref_{s}.npz')['ref']      # saved alignment picture
-        old=pd.read_csv(D/f'raw_{s}.csv') if (D/f'raw_{s}.csv').exists() else None      # measure only images not seen before
+        old=pd.read_csv(D/f'raw_{s}.csv',float_precision='round_trip') if (D/f'raw_{s}.csv').exists() else None      # measure only images not seen before
         if old is not None: seen=set(old.t); fs=[f for f,q in zip(fs,M) if q['datetime'] not in seen]
         with Pool() as p: res=[x for o in p.imap_unordered(scene,[(f,T,ref) for f in fs],chunksize=4) for x in o]
         d=pd.DataFrame(res,columns=['id','t','fill','misfit','cloud','roof','sunel','shr','shc']); print(s,'new images',len(fs)); d=d if old is None else pd.concat([old,d],ignore_index=True); d.to_csv(D/f'raw_{s}.csv',index=False); print(s,len(T),len(d),d.describe().round(3).to_string())
