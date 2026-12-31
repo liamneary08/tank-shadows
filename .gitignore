@@ -1,0 +1,16 @@
+data/*.csv
+!data/heat_whiting.csv
+data/*.xls
+data/*.npz
+data/tanks_*.json
+data/echo_profile.json
+data/results.json
+data/radar_results.json
+data/gulf_radar.json
+data/agreement.json
+data/img/
+data/sar/
+out/
+log_*.txt
+refresh.status
+__pycache__/

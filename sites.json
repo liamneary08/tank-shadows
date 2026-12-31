@@ -1,0 +1,102 @@
+{
+ "woodriver": {
+  "name": "Wood River, IL",
+  "kind": "Refinery and terminals",
+  "box": [
+   38.79,
+   -90.12,
+   38.88,
+   -90.02
+  ]
+ },
+ "houston": {
+  "name": "Houston Ship Channel, TX",
+  "kind": "Terminals and refineries",
+  "box": [
+   29.68,
+   -95.27,
+   29.78,
+   -95.08
+  ]
+ },
+ "baytown": {
+  "name": "Baytown, TX",
+  "kind": "Refinery",
+  "box": [
+   29.71,
+   -95.04,
+   29.77,
+   -94.96
+  ]
+ },
+ "texascity": {
+  "name": "Texas City, TX",
+  "kind": "Refineries",
+  "box": [
+   29.34,
+   -94.97,
+   29.4,
+   -94.88
+  ]
+ },
+ "portarthur": {
+  "name": "Port Arthur and Nederland, TX",
+  "kind": "Refineries and terminals",
+  "box": [
+   29.83,
+   -94.05,
+   30.03,
+   -93.86
+  ]
+ },
+ "corpus": {
+  "name": "Corpus Christi and Ingleside, TX",
+  "kind": "Export terminals and refineries",
+  "box": [
+   27.78,
+   -97.55,
+   27.92,
+   -97.18
+  ]
+ },
+ "stjames": {
+  "name": "St. James, LA",
+  "kind": "Crude hub",
+  "box": [
+   29.93,
+   -90.93,
+   30.03,
+   -90.8
+  ]
+ },
+ "midland": {
+  "name": "Midland, TX",
+  "kind": "Crude hub",
+  "box": [
+   31.9,
+   -102.2,
+   32.05,
+   -101.9
+  ]
+ },
+ "rotterdam": {
+  "name": "Rotterdam, Netherlands",
+  "kind": "Port and refineries",
+  "box": [
+   51.85,
+   3.98,
+   51.98,
+   4.42
+  ]
+ },
+ "fujairah": {
+  "name": "Fujairah, UAE",
+  "kind": "Port storage",
+  "box": [
+   25.15,
+   56.3,
+   25.26,
+   56.38
+  ]
+ }
+}

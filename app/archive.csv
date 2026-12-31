@@ -1,0 +1,29 @@
+recorded_utc,method,site,measure,reading_date,value,low,high,official_then,official_date,fingerprint
+2026-12-31 15:44,1,cushing,"stocks, million barrels",2026-12-23,32.9,,,25.41,2026-12-25,e2ec3d62f8293051
+2026-12-31 15:44,1,cushing,"percent full, Q4 2026",2026-12-24,43,,,,,399b1bd6080a43f7
+2026-12-31 15:44,1,stjames,"percent full, Q4 2026",2026-12-25,55,,,,,66b78dc8c5302a7f
+2026-12-31 15:44,1,portarthur,"percent full, Q4 2026",2026-12-30,69,,,,,a5a2e989e36d0475
+2026-12-31 15:44,1,houston,"percent full, Q4 2026",2026-12-30,61,,,,,4fa89dec376faaab
+2026-12-31 15:44,1,texascity,"percent full, Q4 2026",2026-12-28,67,,,,,452f77df171a69b7
+2026-12-31 15:44,1,corpus,"percent full, Q4 2026",2026-12-28,75,,,,,bfa6090b3e3a4b67
+2026-12-31 15:44,1,midland,"percent full, Q4 2026",2026-12-30,51,,,,,e10caf7cc32ef58d
+2026-12-31 15:44,1,whiting,"percent full, Q4 2026",2026-12-28,65,,,,,6e7d2c53eeda0a66
+2026-12-31 15:44,1,woodriver,"percent full, Q4 2026",2026-12-30,76,,,,,33e4299cc76375dd
+2026-12-31 15:44,1,baytown,"percent full, Q4 2026",2026-12-30,71,,,,,6a7f4ed3e90e135a
+2026-12-31 15:44,1,rotterdam,"percent full, Q4 2026",2026-12-26,59,,,,,91dc528ba7315b44
+2026-12-31 15:44,1,fujairah,"percent full, Q4 2026",2026-12-30,43,,,,,b6d429907b7c7da2
+2026-12-31 15:47,2,cushing,"stocks, million barrels",2026-12-23,25.7,23.1,28.3,25.41,2026-12-25,af64bb43eeec7afc
+2026-12-31 15:47,2,cushing,"percent full, Q4 2026",2026-12-24,40,,,,,9e0930f9e81bb075
+2026-12-31 15:47,2,stjames,"percent full, Q4 2026",2026-12-25,55,,,,,eceac8683a030639
+2026-12-31 15:47,2,portarthur,"percent full, Q4 2026",2026-12-30,69,,,,,4e064d1cc1014249
+2026-12-31 15:47,2,houston,"percent full, Q4 2026",2026-12-30,61,,,,,b77134a2e89d8298
+2026-12-31 15:47,2,texascity,"percent full, Q4 2026",2026-12-28,67,,,,,166258bf124c08a7
+2026-12-31 15:47,2,corpus,"percent full, Q4 2026",2026-12-28,75,,,,,1db0d00050571d10
+2026-12-31 15:47,2,midland,"percent full, Q4 2026",2026-12-30,51,,,,,c24f8ccc9c342fc5
+2026-12-31 15:47,2,whiting,"percent full, Q4 2026",2026-12-28,65,,,,,309faeb1b61e2610
+2026-12-31 15:47,2,woodriver,"percent full, Q4 2026",2026-12-30,76,,,,,4aff09a410b8dfae
+2026-12-31 15:47,2,baytown,"percent full, Q4 2026",2026-12-30,71,,,,,4772895a80110c78
+2026-12-31 15:47,2,rotterdam,"percent full, Q4 2026",2026-12-26,59,,,,,42be8e2041586e82
+2026-12-31 15:47,2,fujairah,"percent full, Q4 2026",2026-12-30,43,,,,,9c796ad52123aaec
+2026-12-31 16:24,2,stjames,"percent full, Q4 2026",2026-12-25,56,,,,,bbd9cfb6f7315ba2
+2026-12-31 16:24,2,baytown,"percent full, Q4 2026",2026-12-30,70,,,,,39602731cb0ddc38

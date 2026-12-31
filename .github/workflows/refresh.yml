@@ -1,0 +1,45 @@
+name: Refresh and publish
+on:
+  schedule:
+    - cron: '12 13 * * 4'      # Thursdays 13:12 UTC, the day after the usual EIA report
+  workflow_dispatch:           # adds a "Run workflow" button
+  push:
+    branches: [main]
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+concurrency:
+  group: site
+  cancel-in-progress: false
+jobs:
+  site:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        if: github.event_name != 'push'
+        with:
+          python-version: '3.13'
+          cache: pip
+      - name: Refresh the data
+        if: github.event_name != 'push'
+        run: |
+          pip install -q -r requirements.txt
+          bash refresh.sh
+      - name: Save the new data
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || (git commit -qm "Weekly refresh" && git push)
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: app
+      - id: deploy
+        uses: actions/deploy-pages@v5
